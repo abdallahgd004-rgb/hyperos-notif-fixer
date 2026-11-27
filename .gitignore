@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Tauri / Rust build artifacts
+src-tauri/target/
+
+# Local runtime data & downloaded ADB tools
+platform-tools/
+backups/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مصلّح إشعارات شاومي | HyperOS Notification Fixer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            <path d="M12 2v2"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>مصلّح إشعارات شاومي <span class="title-tag">HyperOS / MIUI CN</span></h1>
+          <p class="subtitle">أداة محلية بواجهة سهلة لحل تأخير الإشعارات بدون Root أو استخدام الـ Terminal</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="liveBadge" class="badge badge-live" title="يتم تحديث حالة ADB والموبايل تلقائياً"><span class="live-dot"></span>مباشر</span>
+        <span id="osBadge" class="badge badge-neutral">جاري الفحص...</span>
+        <button id="refreshAllBtn" class="btn btn-secondary">تحديث الآن</button>
+      </div>
+    </header>
+
+    <!-- Live Workflow Stepper -->
+    <nav class="stepper" aria-label="خطوات التشغيل">
+      <div id="step1" class="step active">
+        <span class="step-num">1</span>
+        <span class="step-label">تجهيز ADB</span>
+      </div>
+      <div class="step-line"></div>
+      <div id="step2" class="step">
+        <span class="step-num">2</span>
+        <span class="step-label">توصيل الموبايل</span>
+      </div>
+      <div class="step-line"></div>
+      <div id="step3" class="step">
+        <span class="step-num">3</span>
+        <span class="step-label">اختيار التطبيقات والتطبيق</span>
+      </div>
+    </nav>
+
+    <div class="grid-2">
+      <!-- Card 1: ADB Status -->
+      <section class="card">
+        <div class="card-header">
+          <h2>1. أداة ADB</h2>
+          <span id="adbBadge" class="badge badge-neutral">...</span>
+        </div>
+        <p id="adbDesc" class="muted">جاري التحقق من وجود ADB على جهازك...</p>
+        <div id="adbProgressBox" class="progress-box hidden">
+          <div class="progress-meta">
+            <span id="adbProgressStage">جاري التحميل...</span>
+            <span id="adbProgressSize">0 MB</span>
+          </div>
+          <div class="progress-track">
+            <div id="adbProgressFill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button id="installAdbBtn" class="btn btn-primary hidden">تحميل وتجهيز ADB تلقائياً</button>
+        </div>
+      </section>
+
+      <!-- Card 2: Phone Connection -->
+      <section class="card">
+        <div class="card-header">
+          <h2>2. اتصال الموبايل</h2>
+          <span id="deviceBadge" class="badge badge-neutral">...</span>
+        </div>
+        <p id="deviceDesc" class="muted">وصّل موبايلك بكابل USB وفعّل خيار USB Debugging.</p>
+        <details class="help-box">
+          <summary>إزاي تفعّل USB Debugging على موبايلك؟</summary>
+          <ol>
+            <li>افتح <strong>Settings</strong> ← <strong>About Phone</strong> واضغط على <strong>OS Version / Build Number</strong> 7 مرات.</li>
+            <li>ادخل <strong>Additional Settings</strong> ← <strong>Developer Options</strong> وفعّل <strong>USB Debugging</strong>.</li>
+            <li>وصّل الكابل واضغط <strong>Allow</strong> لما تظهر رسالة التوثيق على شاشة الموبايل.</li>
+          </ol>
+        </details>
+      </section>
+    </div>
+
+    <!-- Card 3: Apps & Whitelist -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>3. إدارة قائمة الإشعارات السريعة (Whitelist)</h2>
+          <p class="muted">اختار التطبيقات اللي إشعاراتها بتتأخر عشان النظام يديها أولوية فورية.</p>
+        </div>
+        <button id="loadAppsBtn" class="btn btn-primary" disabled>جلب التطبيقات من الموبايل</button>
+      </div>
+
+      <div id="appsToolbar" class="toolbar hidden">
+        <div class="toolbar-row">
+          <input id="searchInput" type="search" class="input" placeholder="ابحث باسم التطبيق أو الباكدج..." />
+          <div class="toolbar-buttons">
+            <button id="selectRecommendedBtn" class="btn btn-secondary">تحديد الفئة 1 و 2 تلقائياً</button>
+            <button id="selectAllBtn" class="btn btn-secondary">تحديد الكل</button>
+            <button id="clearAllBtn" class="btn btn-secondary">إلغاء التحديد</button>
+          </div>
+        </div>
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="pill active" data-filter="all">الكل</button>
+          <button type="button" class="pill" data-filter="selected">المحددة فقط</button>
+          <button type="button" class="pill" data-filter="whitelisted">المضافة بالفعل</button>
+          <button type="button" class="pill" data-filter="not-whitelisted">غير مضافة</button>
+        </div>
+      </div>
+
+      <div id="appsStats" class="stats-bar hidden"></div>
+      <div id="appsContainer" class="apps-container">
+        <div class="empty-state">اضغط على <strong>"جلب التطبيقات من الموبايل"</strong> بعد توصيل الهاتف لعرض كل برامجك.</div>
+      </div>
+
+      <div id="applyBar" class="apply-bar hidden">
+        <label class="checkbox-label">
+          <input id="batteryCheck" type="checkbox" checked />
+          <span>تطبيق استثناء البطارية أيضاً (منع النظام من إغلاق التطبيقات المختارة في الخلفية)</span>
+        </label>
+        <button id="applyBtn" class="btn btn-success">تطبيق التعديلات على الموبايل</button>
+      </div>
+
+      <div id="resultBanner" class="banner hidden"></div>
+    </section>
+
+    <!-- Card 4: Backup & Restore -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>4. النسخ الاحتياطي والاسترجاع (Backup & Restore)</h2>
+          <p class="muted">يتم حفظ نسخة تلقائية قبل أي تعديل، وتقدر ترجع القائمة الأصلية في أي وقت.</p>
+        </div>
+        <button id="createBackupBtn" class="btn btn-secondary" disabled>حفظ نسخة احتياطية الآن</button>
+      </div>
+      <div id="backupsList" class="backups-list">
+        <div class="empty-state">لا توجد نسخ احتياطية محفوظة بعد.</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
